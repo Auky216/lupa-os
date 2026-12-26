@@ -2745,6 +2745,11 @@ char load_character(char* s, uint64_t i) {
   // assert: i >= 0
   uint64_t a;
 
+  // Native C permits byte access; avoid word reads past short string literals.
+  // C* bootstraps char to uint64_t and uses the word-based path below.
+  if (sizeof(char) == 1)
+    return *(s + i);
+
   // a is the index of the word where the
   // to-be-loaded i-th character in s is
   a = i / sizeof(uint64_t);

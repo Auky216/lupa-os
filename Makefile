@@ -386,10 +386,10 @@ btormc: btor2
 	$(foreach file, $(rotors), btormc $(file) &&) true
 
 # Consider these targets as targets, not files
-.PHONY: validator grader grade pythons
+.PHONY: validator pythons
 
 # Run everything that requires python
-pythons: validator grader grade
+pythons: validator
 
 # files where validator fails (e.g. timeout) and succeeds
 failingFiles := $(wildcard examples/symbolic/*-fail-*.c)
@@ -399,14 +399,6 @@ succeedFiles := $(filter-out $(failingFiles),$(wildcard examples/symbolic/*.c))
 validator: selfie beator
 	$(foreach file, $(succeedFiles), tools/validator.py $(file) &&) true
 #   $(foreach file, $(failingFiles), ! tools/validator.py $(file) &&) true
-
-# Test autograder
-grader: selfie
-	cd grader && python3 -m unittest discover -v
-
-# Run autograder
-grade:
-	grader/self.py self-compile
 
 # Consider these targets as targets, not files
 .PHONY: everything clean
