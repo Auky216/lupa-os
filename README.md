@@ -21,6 +21,12 @@ Para comprobar que Selfie puede compilar su propio código:
 make self
 ```
 
+Para ejecutar el ejemplo incluido:
+
+```sh
+./selfie -c examples/hello-world.c -m 1
+```
+
 Para compilar y ejecutar tu propio programa C*:
 
 ```sh

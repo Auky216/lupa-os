@@ -1,0 +1,10 @@
+{
+  "configurations": [
+    {
+      "name": "Selfie",
+      "defines": ["uint64_t=unsigned long"],
+      "cStandard": "c99"
+    }
+  ],
+  "version": 4
+}
